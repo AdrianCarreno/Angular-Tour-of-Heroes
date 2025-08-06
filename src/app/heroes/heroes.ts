@@ -1,17 +1,19 @@
-import { UpperCasePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Hero } from './hero.interface';
+import { HEROES } from './mock-heroes';
 
 @Component({
   selector: 'app-heroes',
-  imports: [UpperCasePipe, FormsModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './heroes.html',
   styleUrl: './heroes.css',
 })
 export class Heroes {
-  hero: Hero = {
-    id: 1,
-    name: 'Windstorm',
-  };
+  heroes: Hero[] = HEROES;
+  selectedHero?: Hero;
+  onSelect(hero: Hero): void {
+    this.selectedHero = hero;
+  }
 }
